@@ -282,6 +282,14 @@
             layers = <CORNE>;
             require-prior-idle-ms = <100>;
         };
+
+        combo_voice {
+            bindings = <&kp F18>;
+            key-positions = <52 40>;
+            timeout-ms = <40>;
+            layers = <CORNE>;
+            require-prior-idle-ms = <100>;
+        };
     };
 
     keymap {
@@ -415,7 +423,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &msc SCRL_UP  &msc SCRL_LEFT  &mmv MOVE_UP  &msc SCRL_RIGHT  &trans  &trans
 &trans  &mkp MB1  &mkp MB2  &mkp MB3  &mo MFAST  &trans  &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &kp F18  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
