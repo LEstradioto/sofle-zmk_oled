@@ -85,14 +85,22 @@
             bindings = <&mo>, <&kp>;
         };
 
-        ht_cmd: ht_cmd {
+        ht_num_cmd: ht_num_cmd {
             compatible = "zmk,behavior-hold-tap";
-            label = "HT_CMD";
+            label = "HT_NUM_CMD";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <150>;
-            hold-while-undecided;
-            bindings = <&kp>, <&sk>;
+            flavor = "balanced";
+            tapping-term-ms = <180>;
+            bindings = <&mo>, <&sk>;
+        };
+
+        mm_num_f17: mm_num_f17 {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MM_NUM_F17";
+            #binding-cells = <0>;
+            bindings = <&ht_num_cmd NUM LGUI>, <&kp F17>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+            keep-mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
         ht_kp: ht_kp {
@@ -108,11 +116,25 @@
             compatible = "zmk,behavior-hold-tap";
             label = "HML";
             #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <280>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <220>;
+            quick-tap-ms = <175>;
             require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 43 44 45 46 47 48 49 55 56 57 58 59>;
+            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 43 44 45 46 47 48 49 56>;
+            hold-trigger-on-release;
+        };
+
+        hml_s: hml_s {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HML_S";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <120>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 43 44 45 46 47 48 49 56>;
             hold-trigger-on-release;
         };
 
@@ -120,11 +142,25 @@
             compatible = "zmk,behavior-hold-tap";
             label = "HMR";
             #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <280>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <220>;
+            quick-tap-ms = <175>;
             require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 42 50 51 52 53 54>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 42 53>;
+            hold-trigger-on-release;
+        };
+
+        hmr_s: hmr_s {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HMR_S";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <120>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 42 53>;
             hold-trigger-on-release;
         };
     };
@@ -185,7 +221,7 @@
             key-positions = <13 14>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_close_tab {
@@ -193,7 +229,7 @@
             key-positions = <14 15>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_reload {
@@ -201,7 +237,7 @@
             key-positions = <16 28>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_select_all {
@@ -209,7 +245,7 @@
             key-positions = <25 26>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_save {
@@ -217,7 +253,7 @@
             key-positions = <26 27>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_find_files {
@@ -225,7 +261,7 @@
             key-positions = <27 28>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_find {
@@ -233,7 +269,7 @@
             key-positions = <28 29>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_sticky_sym {
@@ -241,6 +277,7 @@
             key-positions = <37 25>;
             timeout-ms = <30>;
             layers = <CORNE>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_undo {
@@ -248,7 +285,7 @@
             key-positions = <37 38>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_cut {
@@ -256,7 +293,7 @@
             key-positions = <38 39>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_copy {
@@ -264,7 +301,7 @@
             key-positions = <39 40>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_paste {
@@ -272,7 +309,7 @@
             key-positions = <40 41>;
             timeout-ms = <30>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_fun_layer {
@@ -280,7 +317,7 @@
             key-positions = <29 30>;
             timeout-ms = <50>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
 
         combo_voice {
@@ -288,7 +325,7 @@
             key-positions = <52 40>;
             timeout-ms = <40>;
             layers = <CORNE>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <150>;
         };
     };
 
@@ -368,9 +405,9 @@
             bindings = <
 &to BASE  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F  &trans  &trans  &hmr LSHFT J  &hmr LCTRL K  &hmr LALT L  &hmr LGUI SEMI  &trans
+&trans  &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml_s LSHFT F  &trans  &trans  &hmr_s LSHFT J  &hmr LCTRL K  &hmr LALT L  &hmr LGUI SEMI  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&none  &none  &ltc MOUSE TAB  &ht_cmd F17 LGUI  &ltc_en NUM ENTER  &kp SPACE  &ltc NAV DEL  &ltc SYM BKSP  &none  &none
+&none  &none  &ltc MOUSE TAB  &mm_num_f17  &kp ENTER  &kp SPACE  &ltc NAV DEL  &ltc SYM BKSP  &none  &none
             >;
 
             sensor-bindings =
@@ -403,9 +440,9 @@
 
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &select_all  &copy_word  &replace_word  &kp LG(LS(LBKT))  &kp LG(LS(RBKT))  &kp PG_UP  &kp HOME  &kp UP  &kp END  &kp BACKSPACE  &kp DELETE
+&trans  &select_all  &copy_word  &replace_word  &trans  &trans  &kp PG_UP  &kp HOME  &kp UP  &kp END  &kp BACKSPACE  &kp DELETE
 &trans  &trans  &trans  &trans  &trans  &trans  &kp PG_DN  &kp LEFT  &kp DOWN  &kp RIGHT  &trans  &trans
-&trans  &kp K_UNDO  &kp K_CUT  &kp K_COPY  &kp K_PASTE  &trans  &trans  &trans  &trans  &kp LA(LEFT)  &trans  &kp LA(RIGHT)  &trans  &trans
+&trans  &kp K_UNDO  &kp K_CUT  &kp K_COPY  &kp K_PASTE  &trans  &trans  &trans  &kp LG(LS(LBKT))  &kp LG(LS(RBKT))  &kp LA(LEFT)  &kp LA(RIGHT)  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LA(BSPC)  &trans  &trans
             >;
 
